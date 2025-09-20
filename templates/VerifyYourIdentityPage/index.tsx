@@ -21,7 +21,7 @@ const VerifyYourIdentityPage = () => {
                     label="Full name"
                     placeholder="Display name"
                     value={name}
-                    onChange={(e) => setName(e.target.value)}
+                    onChange={e => setName(e.target.value)}
                     required
                 />
                 <div className="flex space-x-6 md:block md:space-x-0 md:space-y-6">
@@ -30,7 +30,7 @@ const VerifyYourIdentityPage = () => {
                         label="NRIC/FIN"
                         placeholder="NRIC/FIN"
                         value={value}
-                        onChange={(e) => setValue(e.target.value)}
+                        onChange={e => setValue(e.target.value)}
                         required
                     />
                     <Field
@@ -38,7 +38,7 @@ const VerifyYourIdentityPage = () => {
                         label="Nationality"
                         placeholder="Nationality"
                         value={nationality}
-                        onChange={(e) => setNationality(e.target.value)}
+                        onChange={e => setNationality(e.target.value)}
                         required
                     />
                 </div>

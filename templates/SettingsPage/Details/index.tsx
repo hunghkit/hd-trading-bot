@@ -4,7 +4,7 @@ type DetailsProps = {
     title: string;
     desciption?: string;
     colorImage?: string;
-    image: string;
+    image?: string;
     children: React.ReactNode;
 };
 
@@ -25,19 +25,21 @@ const Details = ({
                     {desciption}
                 </div>
             )}
-            <div
-                className={`mt-10 rounded-[1.25rem] overflow-hidden md:mt-8 ${
-                    colorImage || "bg-theme-purple-100"
-                }`}
-            >
-                <Image
-                    className="w-full rounded-[1.25rem] md:min-h-[11.25rem] md:object-[70%_50%] md:object-cover"
-                    src={image}
-                    width={646}
-                    height={240}
-                    alt=""
-                />
-            </div>
+            {image && (
+                <div
+                    className={`mt-10 rounded-[1.25rem] overflow-hidden md:mt-8 ${
+                        colorImage || "bg-theme-purple-100"
+                    }`}
+                >
+                    <Image
+                        className="w-full rounded-[1.25rem] md:min-h-[11.25rem] md:object-[70%_50%] md:object-cover"
+                        src={image}
+                        width={646}
+                        height={240}
+                        alt=""
+                    />
+                </div>
+            )}
         </div>
         {children}
     </div>

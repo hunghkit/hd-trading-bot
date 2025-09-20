@@ -38,7 +38,7 @@ const NeuraAI = ({}: NeuraAIProps) => {
             options={modes}
         >
             <div className="flex mt-8 overflow-auto scrollbar-none scroll-smooth -mx-6 before:shrink-0 before:w-6 after:shrink-0 after:w-6 md:mt-6 md:-mx-4 md:before:w-4 md:after:w-4">
-                {variantsChat.map((variant) => (
+                {variantsChat.map(variant => (
                     <Link
                         className="card-color flex flex-col group shrink-0 w-80 mr-4 p-8 rounded-[1.25rem] last:mr-0 md:w-66 md:p-6"
                         key={variant.id}

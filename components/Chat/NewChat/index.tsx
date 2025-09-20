@@ -13,7 +13,7 @@ const NewChat = ({}: NewChatProps) => (
             I help you today?
         </div>
         <div className="flex overflow-auto scrollbar-none scroll-smooth -mx-12 before:shrink-0 before:w-12 after:shrink-0 after:w-12 2xl:-mx-6 2xl:before:w-6 2xl:after:w-6">
-            {variantsChat.map((variant) => (
+            {variantsChat.map(variant => (
                 <Link
                     className="card-color group flex flex-col shrink-0 w-66 mr-4 p-8 rounded-[1.25rem] last:mr-0 md:p-4"
                     key={variant.id}

@@ -1,5 +1,5 @@
-import { useState } from "react";
 import Field from "@/components/Field";
+import { useState } from "react";
 import Details from "../Details";
 
 type DeleteAccountProps = {};
@@ -11,7 +11,6 @@ const DeleteAccount = ({}: DeleteAccountProps) => {
         <Details
             title="Delete account"
             desciption="Permanently deleting your account and all data associated with it is a manual process performed on our end."
-            image="/images/profile-delete-account.png"
             colorImage="bg-theme-red-100"
         >
             <Field
@@ -20,7 +19,7 @@ const DeleteAccount = ({}: DeleteAccountProps) => {
                 placeholder="Enter your email"
                 type="email"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={e => setEmail(e.target.value)}
                 required
             />
             <button className="btn-red mt-6 md:w-full">

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useColorMode } from "@chakra-ui/react";
+import { useSession } from "next-auth/react";
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import Modal from "@/components/Modal";
@@ -19,6 +20,7 @@ type HeaderProps = {
 
 const Header = ({ title, visible, showMenu, onClickBurger }: HeaderProps) => {
     const router = useRouter();
+    const { data: session, status } = useSession();
     const [visibleModalSearch, setVisibleModalSearch] =
         useState<boolean>(false);
     const [visibleModalTrade, setVisibleModalTrade] = useState<boolean>(false);
@@ -33,7 +35,7 @@ const Header = ({ title, visible, showMenu, onClickBurger }: HeaderProps) => {
                 } ${showMenu ? "md:!bg-theme-on-surface-1" : ""}`}
             >
                 <div
-                    className={`flex items-center h-24 max-w-[80rem] mx-auto px-10 lg:px-6 md:h-16 md:px-4 md:bg-theme-on-surface-1 md:rounded-2xl md:transition-shadow ${
+                    className={`flex items-center h-24 mx-auto px-10 lg:px-6 md:h-16 md:px-4 md:bg-theme-on-surface-1 md:rounded-2xl md:transition-shadow ${
                         showMenu
                             ? "shadow-depth-1 dark:shadow-[inset_0_0_0_0.125rem_#272B30]"
                             : ""
@@ -89,13 +91,22 @@ const Header = ({ title, visible, showMenu, onClickBurger }: HeaderProps) => {
                             }`}
                             onClick={onClickBurger}
                         >
-                            <Image
-                                className="w-8 h-8 object-cover rounded-full opacity-100"
-                                src="/images/avatar.jpg"
-                                width={32}
-                                height={32}
-                                alt=""
-                            />
+                            {status === "loading" ? (
+                                <div className="w-8 h-8 rounded-full bg-theme-n-8 animate-pulse" />
+                            ) : session?.user ? (
+                                <Image
+                                    className="w-8 h-8 object-cover rounded-full opacity-100"
+                                    src={
+                                        session.user.image ||
+                                        "/images/avatar.jpg"
+                                    }
+                                    width={32}
+                                    height={32}
+                                    alt={session.user.name || "User"}
+                                />
+                            ) : (
+                                <div className="w-8 h-8 rounded-full bg-theme-n-8" />
+                            )}
                         </button>
                         <User className="md:hidden" />
                     </div>

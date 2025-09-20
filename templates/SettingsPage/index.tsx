@@ -21,11 +21,7 @@ const settings = [
     },
     {
         id: "2",
-        title: "Wallets",
-    },
-    {
-        id: "3",
-        title: "Card",
+        title: "Exchanges",
     },
     {
         id: "4",
@@ -51,7 +47,7 @@ const SettingsPage = () => {
                         items={settings}
                     />
                     <div className="shrink-0 w-66 space-y-3 2xl:w-46 lg:flex lg:w-auto lg:overflow-auto lg:scroll-smooth lg:scrollbar-none lg:space-y-0 lg:space-x-3 lg:-mx-6 lg:before:shrink-0 lg:before:w-6 lg:after:shrink-0 lg:after:w-6 md:hidden">
-                        {settings.map((item) => (
+                        {settings.map(item => (
                             <button
                                 className={`flex items-center w-full h-12 px-6 rounded-full shadow-[inset_0_0_0_0.0625rem_#EFEFEF] text-base-2 text-theme-secondary transition-all hover:shadow-transparent hover:bg-theme-on-surface-2 hover:text-theme-primary dark:shadow-[inset_0_0_0_0.0625rem_#272B30] lg:shrink-0 lg:w-auto ${
                                     active === item
@@ -69,7 +65,6 @@ const SettingsPage = () => {
                         {active.id === "0" && <Profile />}
                         {active.id === "1" && <Security />}
                         {active.id === "2" && <Wallets />}
-                        {active.id === "3" && <Card />}
                         {active.id === "4" && <Notifications />}
                         {active.id === "5" && <DeleteAccount />}
                     </div>

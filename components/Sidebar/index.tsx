@@ -66,7 +66,7 @@ const Sidebar = ({ className, visible, onClick }: SidebarProps) => {
                 }`}
             >
                 <div className="flex flex-col space-y-2 mb-auto">
-                    {navigation.map((link) => (
+                    {navigation.map(link => (
                         <NavLink
                             title={link.title}
                             icon={link.icon}
@@ -76,7 +76,6 @@ const Sidebar = ({ className, visible, onClick }: SidebarProps) => {
                         />
                     ))}
                 </div>
-                {visible && <UpgradeToPro />}
                 <div className="hidden flex-col mt-6 pt-4 border-t border-theme-stroke space-y-1 md:flex">
                     <NavLink
                         title="Contact support"

@@ -26,22 +26,24 @@ const TabsSame = ({ className, items, value, setValue }: TabsSameProps) => {
                               items[1].value === value
                                   ? "before:left-1/3"
                                   : items[2].value === value
-                                  ? "before:left-2/3"
-                                  : ""
+                                    ? "before:left-2/3"
+                                    : ""
                           }`
                         : items.length === 4
-                        ? `before:w-1/4 ${
-                              items[1].value === value
-                                  ? "before:left-1/4"
-                                  : items[2].value === value
-                                  ? "before:left-2/4"
-                                  : items[3].value === value
-                                  ? "before:left-3/4"
-                                  : ""
-                          }`
-                        : `before:w-1/2 ${
-                              items[1].value === value ? "before:left-1/2" : ""
-                          }`
+                          ? `before:w-1/4 ${
+                                items[1].value === value
+                                    ? "before:left-1/4"
+                                    : items[2].value === value
+                                      ? "before:left-2/4"
+                                      : items[3].value === value
+                                        ? "before:left-3/4"
+                                        : ""
+                            }`
+                          : `before:w-1/2 ${
+                                items[1].value === value
+                                    ? "before:left-1/2"
+                                    : ""
+                            }`
                 }`}
             >
                 {items.map((item, index) => (

@@ -26,34 +26,34 @@ const config: Config = {
         },
         extend: {
             colors: {
-                "theme-on-surface-1": 'var(--on-surface-1)',
-                "theme-on-surface-2": 'var(--on-surface-2)',
-                "theme-on-surface-3": 'var(--on-surface-3)',
-                "theme-on-surface": 'var(--on-surface)',
-                "theme-surface-dark": 'var(--on-surface-dark)',
-                "theme-surface-pure": 'var(--on-surface-pure)',
-                "theme-stroke": 'var(--stroke)',
-                "theme-primary": 'var(--primary)',
-                "theme-primary-fixed": 'var(--primary-fixed)',
-                "theme-secondary": 'var(--secondary)',
-                "theme-tertiary": 'var(--tertiary)',
-                "theme-white-fixed": 'var(--white-fixed)',
-                "theme-light": 'var(--light)',
-                "theme-n-8": 'var(--n-8)',
-                "theme-brand-100": 'var(--brand-100)',
-                "theme-red-100": 'var(--red-100)',
-                "theme-green-100": 'var(--green-100)',
-                "theme-border-brand": 'var(--border-brand)',
-                "theme-yellow-100": 'var(--yellow-100)',
-                "theme-purple-100": 'var(--purple-100)',
-                "theme-purple-300": 'var(--purple-300)',
-                "theme-yellow-50": 'var(--yellow-50)',
-                "theme-dune": 'var(--dune)',
-                "theme-green": 'var(--green)',
-                "theme-red": 'var(--red)',
-                "theme-purple": 'var(--purple)',
-                "theme-yellow": 'var(--yellow)',
-                "theme-brand": 'var(--brand)',
+                "theme-on-surface-1": "var(--on-surface-1)",
+                "theme-on-surface-2": "var(--on-surface-2)",
+                "theme-on-surface-3": "var(--on-surface-3)",
+                "theme-on-surface": "var(--on-surface)",
+                "theme-surface-dark": "var(--on-surface-dark)",
+                "theme-surface-pure": "var(--on-surface-pure)",
+                "theme-stroke": "var(--stroke)",
+                "theme-primary": "var(--primary)",
+                "theme-primary-fixed": "var(--primary-fixed)",
+                "theme-secondary": "var(--secondary)",
+                "theme-tertiary": "var(--tertiary)",
+                "theme-white-fixed": "var(--white-fixed)",
+                "theme-light": "var(--light)",
+                "theme-n-8": "var(--n-8)",
+                "theme-brand-100": "var(--brand-100)",
+                "theme-red-100": "var(--red-100)",
+                "theme-green-100": "var(--green-100)",
+                "theme-border-brand": "var(--border-brand)",
+                "theme-yellow-100": "var(--yellow-100)",
+                "theme-purple-100": "var(--purple-100)",
+                "theme-purple-300": "var(--purple-300)",
+                "theme-yellow-50": "var(--yellow-50)",
+                "theme-dune": "var(--dune)",
+                "theme-green": "var(--green)",
+                "theme-red": "var(--red)",
+                "theme-purple": "var(--purple)",
+                "theme-yellow": "var(--yellow)",
+                "theme-brand": "var(--brand)",
                 n: {
                     0: "#FFFFFF",
                     1: "#FCFCFC",
@@ -192,7 +192,8 @@ const config: Config = {
                 8: "0.5rem",
             },
             boxShadow: {
-                'depth-1': '0px 0px 14px -4px rgba(0, 0, 0, 0.05), 0px 32px 48px -8px rgba(0, 0, 0, 0.10)',
+                "depth-1":
+                    "0px 0px 14px -4px rgba(0, 0, 0, 0.05), 0px 32px 48px -8px rgba(0, 0, 0, 0.10)",
             },
             fontFamily: {
                 sans: ["var(--font-inter)"],
@@ -209,9 +210,9 @@ const config: Config = {
         },
     },
     plugins: [
-        require('tailwind-scrollbar'),
-        require('@headlessui/tailwindcss')({ prefix: 'ui' }),
-        plugin(function ({ addBase, addComponents, addUtilities }:any) {
+        require("tailwind-scrollbar"),
+        require("@headlessui/tailwindcss")({ prefix: "ui" }),
+        plugin(function ({ addBase, addComponents, addUtilities }: any) {
             addBase({
                 html: {
                     "@apply text-[1rem]": {},
@@ -287,8 +288,7 @@ const config: Config = {
                         {},
                 },
                 ".text-caption-2m": {
-                    "@apply text-[0.75rem] leading-[1rem] font-medium":
-                        {},
+                    "@apply text-[0.75rem] leading-[1rem] font-medium": {},
                 },
                 ".text-button-1": {
                     "@apply text-[0.9375rem] leading-[1.5rem] font-bold -tracking-[.01em]":
@@ -330,12 +330,10 @@ const config: Config = {
                         {},
                 },
                 ".btn-square svg": {
-                    "@apply !w-4 !h-4 fill-inherit transition-colors":
-                        {},
+                    "@apply !w-4 !h-4 fill-inherit transition-colors": {},
                 },
                 ".card": {
-                    "@apply p-6 bg-theme-on-surface-1 rounded-2xl md:p-4":
-                        {},
+                    "@apply p-6 bg-theme-on-surface-1 rounded-2xl md:p-4": {},
                 },
                 ".card-sidebar": {
                     "@apply card shrink-0 w-[21.25rem] ml-2 2xl:w-76 lg:w-full lg:ml-0 lg:mt-2":

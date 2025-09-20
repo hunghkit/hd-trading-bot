@@ -17,7 +17,7 @@ const TopTokens = ({}: TopTokensProps) => {
             seeAllUrl="/"
         >
             <div className="-mx-3 pt-6 space-y-1 md:-mx-2">
-                {topTokens.map((item) => (
+                {topTokens.map(item => (
                     <Link
                         className="flex items-center h-20 px-3 rounded-2xl border border-transparent transition-colors hover:border-theme-stroke md:px-2"
                         key={item.id}

@@ -14,7 +14,7 @@ const Prices = ({}: PricesProps) => {
                 Prices
             </div>
             <div className="-mx-3 space-y-2 md:-mx-2">
-                {prices.map((item) => (
+                {prices.map(item => (
                     <div
                         className="flex justify-between items-center h-20 px-3 rounded-2xl border border-transparent transition-all hover:border-theme-stroke hover:shadow-[0_0_0.875rem_-0.25rem_rgba(0,0,0,0.05),0_2rem_3rem_-0.5rem_rgba(0,0,0,0.05)] md:h-18 md:px-2"
                         key={item.id}

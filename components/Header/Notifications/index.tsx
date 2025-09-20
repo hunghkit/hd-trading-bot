@@ -30,7 +30,7 @@ const Notifications = ({}: NotificationsProps) => {
                     modal={false}
                 >
                     <div className="">
-                        {notifications.map((notification) => (
+                        {notifications.map(notification => (
                             <div
                                 className="flex p-4 border-b border-theme-stroke last:border-0"
                                 key={notification.id}
@@ -40,8 +40,8 @@ const Notifications = ({}: NotificationsProps) => {
                                         notification.type === "alert"
                                             ? "bg-theme-red-100"
                                             : notification.type === "update"
-                                            ? "bg-theme-green-100"
-                                            : "bg-theme-brand-100"
+                                              ? "bg-theme-green-100"
+                                              : "bg-theme-brand-100"
                                     }`}
                                 >
                                     <Image
@@ -50,8 +50,8 @@ const Notifications = ({}: NotificationsProps) => {
                                             notification.type === "alert"
                                                 ? "/images/bell-red.svg"
                                                 : notification.type === "update"
-                                                ? "/images/number-one.svg"
-                                                : "/images/bell-blue.svg"
+                                                  ? "/images/number-one.svg"
+                                                  : "/images/bell-blue.svg"
                                         }
                                         width={20}
                                         height={20}

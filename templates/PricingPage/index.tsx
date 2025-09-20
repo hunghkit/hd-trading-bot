@@ -42,7 +42,7 @@ const PricingPage = () => {
                     />
                 </div>
                 <div className="flex max-w-[65.6875rem] mx-auto space-x-2 lg:block lg:max-w-[25rem] lg:space-x-0 lg:space-y-2">
-                    {pricing.map((item) => (
+                    {pricing.map(item => (
                         <div
                             className={`flex flex-col flex-1 p-1 rounded-2xl bg-theme-on-surface-1 ${
                                 item.popular ? "shadow-depth-1" : ""

@@ -32,7 +32,7 @@ const VerifyCodePage = () => {
                 type="number"
                 hide={false}
                 value={pin}
-                onChange={(res) => {
+                onChange={res => {
                     setPin(res);
                 }}
             />

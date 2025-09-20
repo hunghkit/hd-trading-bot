@@ -63,7 +63,7 @@ const Select = ({
                 leaveTo="scale-95 opacity-0"
             >
                 <ListboxOptions className="absolute top-full left-0 right-0 z-2 mt-0.5 border-2 border-theme-stroke bg-theme-on-surface-1 rounded-xl outline-none overflow-hidden">
-                    {items.map((item) => (
+                    {items.map(item => (
                         <ListboxOption
                             className={`px-3.5 py-2 text-base-2 text-theme-secondary transition-colors cursor-pointer hover:bg-theme-on-surface ui-selected:bg-theme-on-surface-2 ui-selected:text-theme-primary ${
                                 classOption || ""

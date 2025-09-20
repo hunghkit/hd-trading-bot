@@ -28,7 +28,7 @@ const AllAssets = ({}: AllAssetsProps) => {
                         </tr>
                     </thead>
                     <tbody>
-                        {allAssets.map((asset) => (
+                        {allAssets.map(asset => (
                             <tr className="" key={asset.id}>
                                 <td className="border-t border-theme-stroke pl-6 py-3 md:pl-4">
                                     <div className="inline-flex items-center text-base-1s">

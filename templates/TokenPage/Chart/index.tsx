@@ -69,7 +69,7 @@ const Chart = ({}: ChartProps) => {
                             className="range"
                             type="range"
                             value={range}
-                            onChange={(e) => setRange(e.target.value)}
+                            onChange={e => setRange(e.target.value)}
                             required
                             data-autofocus
                         />

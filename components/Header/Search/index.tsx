@@ -18,7 +18,7 @@ const Search = ({}: SearchProps) => {
                     type="text"
                     placeholder="Search for an asset, contacts"
                     value={search}
-                    onChange={(e) => setSearch(e.target.value)}
+                    onChange={e => setSearch(e.target.value)}
                     required
                     data-autofocus
                 />
@@ -32,7 +32,7 @@ const Search = ({}: SearchProps) => {
                         Trending assets
                     </div>
                     <div className="px-4 md:px-2">
-                        {trendingAssets.map((asset) => (
+                        {trendingAssets.map(asset => (
                             <Asset item={asset} key={asset.id} />
                         ))}
                     </div>
@@ -42,7 +42,7 @@ const Search = ({}: SearchProps) => {
                         Recent transactions
                     </div>
                     <div className="px-4 md:px-2">
-                        {recentTransactions.map((transaction) => (
+                        {recentTransactions.map(transaction => (
                             <Transaction
                                 item={transaction}
                                 key={transaction.id}

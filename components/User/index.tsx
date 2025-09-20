@@ -1,6 +1,6 @@
 import { Menu, MenuButton, MenuItems, Transition } from "@headlessui/react";
 import { useColorMode } from "@chakra-ui/color-mode";
-import Link from "next/link";
+import { useSession, signOut } from "next-auth/react";
 import Icon from "@/components/Icon";
 import Image from "@/components/Image";
 import Switch from "@/components/Switch";
@@ -12,17 +12,35 @@ type UserProps = {
 
 const User = ({ className }: UserProps) => {
     const { colorMode, toggleColorMode } = useColorMode();
+    const { data: session, status } = useSession();
     const isLightMode = colorMode === "light";
+
+    // Show loading state or return null if not authenticated
+    if (status === "loading") {
+        return (
+            <div
+                className={`w-12 h-12 rounded-full bg-theme-n-8 animate-pulse ${className || ""}`}
+            />
+        );
+    }
+
+    if (!session?.user) {
+        return null;
+    }
+
+    const handleLogout = () => {
+        signOut({ callbackUrl: "/sign-in" });
+    };
 
     return (
         <Menu className={`relative ${className || ""}`} as="div">
             <MenuButton className="group w-12 h-12">
                 <Image
                     className="w-12 h-12 object-cover rounded-full opacity-100"
-                    src="/images/avatar.jpg"
+                    src={session.user.image || "/images/avatar.jpg"}
                     width={48}
                     height={48}
-                    alt=""
+                    alt={session.user.name || "User"}
                 />
             </MenuButton>
             <Transition
@@ -41,16 +59,18 @@ const User = ({ className }: UserProps) => {
                         <div className="">
                             <Image
                                 className="w-16 h-16 rounded-full opacity-100"
-                                src="/images/avatar.jpg"
+                                src={session.user.image || "/images/avatar.jpg"}
                                 width={64}
                                 height={64}
-                                alt=""
+                                alt={session.user.name || "User"}
                             />
                         </div>
                         <div className="grow pl-4.5">
-                            <div className="text-title-1s">Display Name</div>
+                            <div className="text-title-1s">
+                                {session.user.name || "User"}
+                            </div>
                             <div className="text-body-1m text-theme-secondary">
-                                @username
+                                {session.user.email}
                             </div>
                         </div>
                     </div>
@@ -82,7 +102,16 @@ const User = ({ className }: UserProps) => {
                         </div>
                         <NavLink title="News" icon="news" url="/news" />
                     </div>
-                    <NavLink title="Log out" icon="logout" url="/sign-up" />
+                    <button
+                        onClick={handleLogout}
+                        className="group flex items-center h-12 px-4 rounded-xl text-base-1s text-theme-secondary transition-colors hover:bg-theme-on-surface-2 hover:text-theme-primary w-full"
+                    >
+                        <Icon
+                            className="shrink-0 mr-4 fill-theme-secondary transition-colors group-hover:fill-theme-primary"
+                            name="logout"
+                        />
+                        Log out
+                    </button>
                 </MenuItems>
             </Transition>
         </Menu>

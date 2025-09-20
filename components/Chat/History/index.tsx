@@ -28,7 +28,7 @@ const History = ({ visible, onClose }: HistoryProps) => {
                         type="text"
                         placeholder="Search for asset"
                         value={search}
-                        onChange={(e) => setSearch(e.target.value)}
+                        onChange={e => setSearch(e.target.value)}
                         required
                         data-autofocus
                     />
@@ -48,7 +48,7 @@ const History = ({ visible, onClose }: HistoryProps) => {
             </div>
             <div className="max-h-full pt-3 px-3 overflow-auto scrollbar-none scroll-smooth">
                 <div className="space-y-2 md:space-y-0">
-                    {history.map((item) => (
+                    {history.map(item => (
                         <div
                             className={`flex items-center p-3 border border-transparent rounded-xl transition-all cursor-pointer tap-highlight-color hover:bg-theme-n-8 ${
                                 activeId === item.id

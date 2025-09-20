@@ -13,7 +13,7 @@ const Transactions = ({}: TransactionsProps) => {
                 <Tooltip className="-mb-0.5" title="Transactions tooltip" />
             </div>
             <div className="-mx-3 space-y-1">
-                {recentActivities.map((item) => (
+                {recentActivities.map(item => (
                     <div
                         className="flex items-center px-3 py-4 border border-transparent rounded-xl transition-all cursor-pointer hover:shadow-[0_0_0.875rem_-0.25rem_rgba(0,0,0,0.05),0_2rem_3rem_-0.5rem_rgba(0,0,0,0.05)] hover:border-theme-stroke hover:bg-theme-on-surface-1"
                         key={item.id}

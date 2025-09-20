@@ -22,14 +22,14 @@ const Card = ({}: CardProps) => {
                     className="flex-1"
                     label="Name on Card"
                     value={nameCard}
-                    onChange={(e) => setNameCard(e.target.value)}
+                    onChange={e => setNameCard(e.target.value)}
                     required
                 />
                 <Field
                     className="flex-1"
                     label="Card number"
                     value={cardNumber}
-                    onChange={(e) => setCardNumber(e.target.value)}
+                    onChange={e => setCardNumber(e.target.value)}
                     required
                 />
                 <div className="flex space-x-6">
@@ -37,14 +37,14 @@ const Card = ({}: CardProps) => {
                         className="flex-1"
                         label="Expired date"
                         value={expiredDate}
-                        onChange={(e) => setExpiredDate(e.target.value)}
+                        onChange={e => setExpiredDate(e.target.value)}
                         required
                     />
                     <Field
                         className="flex-1"
                         label="CVC"
                         value={code}
-                        onChange={(e) => setCode(e.target.value)}
+                        onChange={e => setCode(e.target.value)}
                         required
                     />
                 </div>

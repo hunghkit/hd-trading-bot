@@ -14,7 +14,7 @@ const RecentActivities = ({}: RecentActivitiesProps) => {
             seeAllUrl="/"
         >
             <div className="pt-6 space-y-1">
-                {recentActivities.map((item) => (
+                {recentActivities.map(item => (
                     <div className="flex items-center py-4" key={item.id}>
                         <div
                             className={`flex justify-center items-center shrink-0 w-10 h-12 mr-4 rounded-[0.625rem] md:mr-3 ${

@@ -22,7 +22,7 @@ const SelectAsset = ({ onBack }: SelectAssetProps) => {
                     type="text"
                     placeholder="Search for asset"
                     value={search}
-                    onChange={(e) => setSearch(e.target.value)}
+                    onChange={e => setSearch(e.target.value)}
                     required
                     data-autofocus
                 />
@@ -31,7 +31,7 @@ const SelectAsset = ({ onBack }: SelectAssetProps) => {
                 </div>
             </div>
             <div className="space-y-1">
-                {selectAsset.map((asset) => (
+                {selectAsset.map(asset => (
                     <div
                         className={`flex items-center h-16 pl-3 pr-6 rounded-2xl cursor-pointer transition-colors hover:bg-theme-n-8 ${
                             asset.id === activeId ? "bg-theme-n-8" : ""

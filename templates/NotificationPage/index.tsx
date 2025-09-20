@@ -51,13 +51,13 @@ const NotificationPage = () => {
                     items={typeItems}
                 />
                 <div className="space-y-12 md:space-y-6">
-                    {notificationsAll.map((notification) => (
+                    {notificationsAll.map(notification => (
                         <div className="" key={notification.id}>
                             <div className="mb-2 text-caption-2 text-theme-secondary xl:px-6 md:px-0">
                                 {notification.title}
                             </div>
                             <div className="-mx-6 space-y-2 xl:mx-0">
-                                {notification.items.map((item) => (
+                                {notification.items.map(item => (
                                     <div
                                         className="flex items-center p-6 rounded-2xl transition-shadow cursor-pointer hover:shadow-[0_0_0.875rem_-0.25rem_rgba(0,0,0,0.05),0_2rem_3rem_-0.5rem_rgba(0,0,0,0.05)] md:items-start md:px-0 md:py-4 md:border-t md:border-theme-stroke md:rounded-none md:hover:shadow-none"
                                         key={item.id}
@@ -67,8 +67,8 @@ const NotificationPage = () => {
                                                 item.type === "alert"
                                                     ? "bg-theme-red-100"
                                                     : item.type === "update"
-                                                    ? "bg-theme-green-100"
-                                                    : "bg-theme-brand-100"
+                                                      ? "bg-theme-green-100"
+                                                      : "bg-theme-brand-100"
                                             }`}
                                         >
                                             <Image
@@ -77,8 +77,8 @@ const NotificationPage = () => {
                                                     item.type === "alert"
                                                         ? "/images/bell-red.svg"
                                                         : item.type === "update"
-                                                        ? "/images/number-one.svg"
-                                                        : "/images/bell-blue.svg"
+                                                          ? "/images/number-one.svg"
+                                                          : "/images/bell-blue.svg"
                                                 }
                                                 width={20}
                                                 height={20}

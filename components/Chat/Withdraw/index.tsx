@@ -45,7 +45,7 @@ const Trade = ({}: TradeProps) => {
                             className="input-caret-color w-full h-12 pl-15 pr-6 bg-theme-on-surface-1 rounded-xl text-base-1s outline-none placeholder:text-theme-primary md:pl-12 md:text-[1rem]"
                             type="text"
                             value={send}
-                            onChange={(e) => setSend(e.target.value)}
+                            onChange={e => setSend(e.target.value)}
                             required
                             data-autofocus
                         />

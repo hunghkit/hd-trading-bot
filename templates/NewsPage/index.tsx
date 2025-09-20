@@ -53,7 +53,7 @@ const NewsPage = () => {
                     />
                 </div>
                 <div className="">
-                    {news.map((article) => (
+                    {news.map(article => (
                         <div
                             className="relative pl-64 pb-32 before:absolute before:top-0 before:left-40 before:bottom-0 before:w-0.25 before:bg-theme-stroke last:pb-0 2xl:pl-40 2xl:before:hidden 2xl:pb-20 xl:pl-0 md:pb-12"
                             key={article.id}

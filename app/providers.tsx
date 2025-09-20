@@ -1,13 +1,16 @@
 "use client";
 
 import { ChakraProvider, ColorModeScript } from "@chakra-ui/react";
+import { SessionProvider } from "next-auth/react";
 import theme from "./theme";
 
 export function Providers({ children }: { children: React.ReactNode }) {
     return (
         <>
             <ColorModeScript initialColorMode={theme.config.initialColorMode} />
-            <ChakraProvider>{children}</ChakraProvider>
+            <SessionProvider>
+                <ChakraProvider>{children}</ChakraProvider>
+            </SessionProvider>
         </>
     );
 }

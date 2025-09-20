@@ -1,20 +1,19 @@
-import { useState } from "react";
 import Field from "@/components/Field";
-import Image from "@/components/Image";
 import Icon from "@/components/Icon";
+import Image from "@/components/Image";
+import { useState } from "react";
 import Details from "../Details";
 
-type WalletsProps = {};
+type ExchangeProps = {};
 
-const Wallets = ({}: WalletsProps) => {
+const Exchange = ({}: ExchangeProps) => {
     const [walletMetamask, setWalletMetamask] = useState("0x1e86...4d533B");
     const [walletCoinbase, setWalletCoinbase] = useState("0x2e55...4a435C");
 
     return (
         <Details
-            title="Wallets"
-            desciption="Connect wallets for a more flexible trading method and withdraw."
-            image="/images/profile-wallets.png"
+            title="Exchange"
+            desciption="Connect Exchange for a more flexible trading method and withdraw."
             colorImage="bg-theme-brand-100"
         >
             <div className="space-y-6">
@@ -42,7 +41,7 @@ const Wallets = ({}: WalletsProps) => {
                             className="flex-1"
                             classInput="pl-12 pr-42 truncate"
                             value={walletMetamask}
-                            onChange={(e) => setWalletMetamask(e.target.value)}
+                            onChange={e => setWalletMetamask(e.target.value)}
                             required
                         />
                         <button className="btn absolute right-1 bottom-1 w-38 h-10 bg-theme-on-surface-3 rounded-lg text-theme-primary hover:bg-theme-primary hover:text-theme-light">
@@ -74,7 +73,7 @@ const Wallets = ({}: WalletsProps) => {
                             className="flex-1"
                             classInput="pl-12 pr-42 truncate"
                             value={walletCoinbase}
-                            onChange={(e) => setWalletCoinbase(e.target.value)}
+                            onChange={e => setWalletCoinbase(e.target.value)}
                             required
                         />
                         <button className="btn-secondary absolute right-1 bottom-1 w-38 h-10 px-2 rounded-lg">
@@ -87,4 +86,4 @@ const Wallets = ({}: WalletsProps) => {
     );
 };
 
-export default Wallets;
+export default Exchange;

@@ -1,5 +1,5 @@
-import { useState } from "react";
 import Switch from "@/components/Switch";
+import { useState } from "react";
 import Details from "../Details";
 
 type NotificationsProps = {};
@@ -50,7 +50,6 @@ const Notifications = ({}: NotificationsProps) => {
         <Details
             title="Notification settings"
             desciption="Connect wallets for a more flexible trading method and withdraw."
-            image="/images/profile-notifications.png"
             colorImage="bg-theme-green-100"
         >
             <div className="space-y-8">

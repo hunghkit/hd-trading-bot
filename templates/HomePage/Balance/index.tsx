@@ -46,7 +46,9 @@ type BalanceProps = {};
 
 const Balance = ({}: BalanceProps) => {
     const [time, setTime] = useState(duration[0]);
-    const [balanceData, setBalanceData] = useState<BalanceResponse | null>(null);
+    const [balanceData, setBalanceData] = useState<BalanceResponse | null>(
+        null
+    );
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const { colorMode } = useColorMode();
@@ -61,16 +63,16 @@ const Balance = ({}: BalanceProps) => {
             setIsLoading(true);
             setError(null);
 
-            const response = await fetch('/api/balance');
+            const response = await fetch("/api/balance");
             if (!response.ok) {
-                throw new Error('Failed to fetch balance');
+                throw new Error("Failed to fetch balance");
             }
 
             const data: BalanceResponse = await response.json();
             setBalanceData(data);
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'An error occurred');
-            console.error('Error fetching balance:', err);
+            setError(err instanceof Error ? err.message : "An error occurred");
+            console.error("Error fetching balance:", err);
         } finally {
             setIsLoading(false);
         }
@@ -91,14 +93,14 @@ const Balance = ({}: BalanceProps) => {
                     title="Refresh balance"
                 >
                     <Icon
-                            className={`!w-5 !h-5 fill-theme-secondary transition-colors group-hover:fill-theme-primary ${isLoading ? 'animate-spin' : ''}`}
-                            name="refresh"
-                        />
+                        className={`!w-5 !h-5 fill-theme-secondary transition-colors group-hover:fill-theme-primary ${isLoading ? "animate-spin" : ""}`}
+                        name="refresh"
+                    />
                 </button>
             }
         >
             <div className="flex items-end md:mt-4">
-                {isLoading ? (
+                {isLoading && !balanceData ? (
                     <div className="text-h1 md:text-h3 text-theme-secondary">
                         Loading...
                     </div>
@@ -121,15 +123,22 @@ const Balance = ({}: BalanceProps) => {
             {balanceData && balanceData.exchanges.length > 0 && (
                 <div className="mt-4 space-y-2">
                     <div className="space-y-1">
-                        {balanceData.exchanges.map((exchange) => (
-                            <div key={exchange.exchangeId} className="flex justify-between items-center text-caption-1">
+                        {balanceData.exchanges.map(exchange => (
+                            <div
+                                key={exchange.exchangeId}
+                                className="flex justify-between items-center text-caption-1"
+                            >
                                 <div className="flex items-center space-x-2">
                                     <div className="w-4 h-4 bg-theme-surface-1 rounded-full flex items-center justify-center">
                                         <div className="w-2 h-2 bg-theme-primary rounded-full"></div>
                                     </div>
-                                    <span className="text-theme-secondary">{exchange.exchangeName}</span>
+                                    <span className="text-theme-secondary">
+                                        {exchange.exchangeName}
+                                    </span>
                                     {exchange.error && (
-                                        <span className="text-red-500 text-xs">(Error)</span>
+                                        <span className="text-red-500 text-xs">
+                                            (Error)
+                                        </span>
                                     )}
                                 </div>
                                 <CurrencyFormat
@@ -147,7 +156,8 @@ const Balance = ({}: BalanceProps) => {
             {balanceData && balanceData.exchanges.length === 0 && (
                 <div className="mt-4 p-3 bg-theme-surface-1 rounded-lg">
                     <div className="text-caption-1 text-theme-secondary text-center">
-                        No exchanges connected. Connect an exchange in Settings to view your balance.
+                        No exchanges connected. Connect an exchange in Settings
+                        to view your balance.
                     </div>
                 </div>
             )}
@@ -155,7 +165,8 @@ const Balance = ({}: BalanceProps) => {
             {/* Last updated timestamp */}
             {balanceData && (
                 <div className="mt-2 text-caption-2 text-theme-secondary opacity-50 text-center">
-                    Last updated: {new Date(balanceData.lastUpdated).toLocaleTimeString()}
+                    Last updated:{" "}
+                    {new Date(balanceData.lastUpdated).toLocaleTimeString()}
                 </div>
             )}
 

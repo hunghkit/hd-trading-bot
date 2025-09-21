@@ -14,6 +14,10 @@ const links = [
         url: "/my-assets",
     },
     {
+        title: "My Positions",
+        url: "/my-positions",
+    },
+    {
         title: "Asset details",
         url: "/asset",
     },

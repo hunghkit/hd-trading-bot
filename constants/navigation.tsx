@@ -7,9 +7,9 @@ export const navigation = [
     },
     {
         id: "1",
-        title: "My assets",
+        title: "My positions",
         icon: "wallet",
-        url: "/my-assets",
+        url: "/my-positions",
     },
     {
         id: "2",

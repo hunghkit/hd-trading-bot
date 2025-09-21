@@ -10,8 +10,11 @@ type SelectExchangeProps = {
     selected?: string;
 };
 
-const SelectExchange = ({ onBack, setSelect, selected }: SelectExchangeProps) => {
-
+const SelectExchange = ({
+    onBack,
+    setSelect,
+    selected,
+}: SelectExchangeProps) => {
     return (
         <div className="flex flex-col justify-start">
             <ButtonBack title="Select exchange" onClick={onBack} />

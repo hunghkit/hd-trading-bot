@@ -1,10 +1,10 @@
 "use client";
 
 import Layout from "@/components/Layout";
-import TotalBalance from "./TotalBalance";
-import BestToBuy from "./BestToBuy";
 import AllAssets from "./AllAssets";
+import BestToBuy from "./BestToBuy";
 import Summary from "./Summary";
+import TotalBalance from "./TotalBalance";
 
 const MyAssetsPage = () => {
     return (

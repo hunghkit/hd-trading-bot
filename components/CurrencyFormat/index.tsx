@@ -12,13 +12,18 @@ const CurrencyFormat = ({
     sameColor,
 }: CurrencyFormatProps) => {
     const parts = value.toFixed(2).toString().split(".");
-    const integerPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    const integerPart = parseFloat(
+        parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+    );
     const decimalPart = parts[1];
+    const prefix = integerPart > 0 ? "" : "-";
 
     return (
         <div className={className || ""}>
+            {prefix}
             {currency}
-            {integerPart}
+            {""}
+            {Math.abs(integerPart)}
             <span
                 className={`${sameColor ? "" : "text-theme-tertiary"}`}
             >{`.${decimalPart}`}</span>

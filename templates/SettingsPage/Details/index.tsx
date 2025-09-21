@@ -15,7 +15,7 @@ const Details = ({
     colorImage,
     image,
     children,
-    right
+    right,
 }: DetailsProps) => (
     <div className="">
         <div className="mb-10 md:mb-8">

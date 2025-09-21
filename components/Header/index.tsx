@@ -1,13 +1,13 @@
-import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { useColorMode } from "@chakra-ui/react";
-import { useSession } from "next-auth/react";
-import Link from "next/link";
 import Icon from "@/components/Icon";
+import Image from "@/components/Image";
 import Modal from "@/components/Modal";
 import Trade from "@/components/Trade";
 import User from "@/components/User";
-import Image from "@/components/Image";
+import { useColorMode } from "@chakra-ui/react";
+import { useSession } from "next-auth/react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 import Notifications from "./Notifications";
 import Search from "./Search";
 

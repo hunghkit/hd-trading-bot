@@ -1,7 +1,7 @@
-import Link from "next/link";
-import Select from "@/components/Select";
 import Icon from "@/components/Icon";
+import Select from "@/components/Select";
 import Tooltip from "@/components/Tooltip";
+import Link from "next/link";
 
 type CardProps = {
     className?: string;
@@ -35,7 +35,7 @@ const Card = ({
             <div className="relative z-2 flex justify-between items-center min-h-[2.5rem]">
                 {leftContent}
                 {title && (
-                    <div className="flex items-center text-title-1s md:text-[1.125rem]">
+                    <div className="flex items-center text-title-1s md:text-[1.125rem] grow">
                         <div
                             className={`truncate ${
                                 options ? "md:max-w-[33vw]" : ""

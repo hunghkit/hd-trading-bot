@@ -6,6 +6,7 @@ type DetailsProps = {
     colorImage?: string;
     image?: string;
     children: React.ReactNode;
+    right?: React.ReactNode;
 };
 
 const Details = ({
@@ -14,11 +15,13 @@ const Details = ({
     colorImage,
     image,
     children,
+    right
 }: DetailsProps) => (
     <div className="">
         <div className="mb-10 md:mb-8">
-            <div className="pb-4 border-b border-theme-stroke text-h4 md:text-title-1s">
-                {title}
+            <div className="pb-4 border-b border-theme-stroke text-h4 md:text-title-1s flex items-center justify-between">
+                <div className="flex-full">{title}</div>
+                <div>{right}</div>
             </div>
             {desciption && (
                 <div className="max-w-[30rem] mt-6 text-body-2s text-theme-secondary">

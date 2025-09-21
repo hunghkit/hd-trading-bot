@@ -1,11 +1,12 @@
-import { useState } from "react";
-import { AreaChart, Area, XAxis, Tooltip, ResponsiveContainer } from "recharts";
-import { useColorMode } from "@chakra-ui/color-mode";
 import Card from "@/components/Card";
 import CurrencyFormat from "@/components/CurrencyFormat";
-import Percent from "@/components/Percent";
+import { BalanceResponse } from "@/types/exchange";
+import { useColorMode } from "@chakra-ui/color-mode";
+import { useEffect, useState } from "react";
+import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis } from "recharts";
 
 import { chartBalanceHome } from "@/mocks/charts";
+import Icon from "../../../components/Icon";
 
 const duration = [
     {
@@ -45,8 +46,35 @@ type BalanceProps = {};
 
 const Balance = ({}: BalanceProps) => {
     const [time, setTime] = useState(duration[0]);
+    const [balanceData, setBalanceData] = useState<BalanceResponse | null>(null);
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
     const { colorMode } = useColorMode();
     const isDarkMode = colorMode === "dark";
+
+    useEffect(() => {
+        fetchBalance();
+    }, []);
+
+    const fetchBalance = async () => {
+        try {
+            setIsLoading(true);
+            setError(null);
+
+            const response = await fetch('/api/balance');
+            if (!response.ok) {
+                throw new Error('Failed to fetch balance');
+            }
+
+            const data: BalanceResponse = await response.json();
+            setBalanceData(data);
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'An error occurred');
+            console.error('Error fetching balance:', err);
+        } finally {
+            setIsLoading(false);
+        }
+    };
 
     return (
         <Card
@@ -55,15 +83,82 @@ const Balance = ({}: BalanceProps) => {
             option={time}
             setOption={setTime}
             options={duration}
+            rightContent={
+                <button
+                    onClick={fetchBalance}
+                    disabled={isLoading}
+                    className="p-2 hover:bg-theme-surface-1 rounded-lg transition-colors disabled:opacity-50 text-theme-secondary"
+                    title="Refresh balance"
+                >
+                    <Icon
+                            className={`!w-5 !h-5 fill-theme-secondary transition-colors group-hover:fill-theme-primary ${isLoading ? 'animate-spin' : ''}`}
+                            name="refresh"
+                        />
+                </button>
+            }
         >
             <div className="flex items-end md:mt-4">
-                <CurrencyFormat
-                    className="text-h1 md:text-h3"
-                    value={3200.8}
-                    currency="$"
-                />
-                <Percent className="ml-1 text-title-1s" value={85.66} />
+                {isLoading ? (
+                    <div className="text-h1 md:text-h3 text-theme-secondary">
+                        Loading...
+                    </div>
+                ) : error ? (
+                    <div className="text-h1 md:text-h3 text-red-500">
+                        Error: {error}
+                    </div>
+                ) : (
+                    <>
+                        <CurrencyFormat
+                            className="text-h1 md:text-h3"
+                            value={balanceData?.totalBalance || 0}
+                            currency="$"
+                        />
+                    </>
+                )}
             </div>
+
+            {/* Exchange breakdown */}
+            {balanceData && balanceData.exchanges.length > 0 && (
+                <div className="mt-4 space-y-2">
+                    <div className="space-y-1">
+                        {balanceData.exchanges.map((exchange) => (
+                            <div key={exchange.exchangeId} className="flex justify-between items-center text-caption-1">
+                                <div className="flex items-center space-x-2">
+                                    <div className="w-4 h-4 bg-theme-surface-1 rounded-full flex items-center justify-center">
+                                        <div className="w-2 h-2 bg-theme-primary rounded-full"></div>
+                                    </div>
+                                    <span className="text-theme-secondary">{exchange.exchangeName}</span>
+                                    {exchange.error && (
+                                        <span className="text-red-500 text-xs">(Error)</span>
+                                    )}
+                                </div>
+                                <CurrencyFormat
+                                    className="text-caption-1"
+                                    value={exchange.totalBalance}
+                                    currency="$"
+                                />
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            )}
+
+            {/* No exchanges connected message */}
+            {balanceData && balanceData.exchanges.length === 0 && (
+                <div className="mt-4 p-3 bg-theme-surface-1 rounded-lg">
+                    <div className="text-caption-1 text-theme-secondary text-center">
+                        No exchanges connected. Connect an exchange in Settings to view your balance.
+                    </div>
+                </div>
+            )}
+
+            {/* Last updated timestamp */}
+            {balanceData && (
+                <div className="mt-2 text-caption-2 text-theme-secondary opacity-50 text-center">
+                    Last updated: {new Date(balanceData.lastUpdated).toLocaleTimeString()}
+                </div>
+            )}
+
             <div className="h-[14rem] -mb-2">
                 <ResponsiveContainer width="100%" height="100%">
                     <AreaChart

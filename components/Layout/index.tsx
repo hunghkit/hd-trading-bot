@@ -1,7 +1,7 @@
-import { useState, useEffect } from "react";
-import { useMediaQuery } from "react-responsive";
-import Sidebar from "@/components/Sidebar";
 import Header from "@/components/Header";
+import Sidebar from "@/components/Sidebar";
+import { useEffect, useState } from "react";
+import { useMediaQuery } from "react-responsive";
 
 type LayoutProps = {
     title: string;
